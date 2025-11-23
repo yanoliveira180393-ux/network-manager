@@ -1,0 +1,2 @@
+Execute o instalador:
+http://localhost/network-manager/install.php

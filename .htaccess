@@ -1,0 +1,11 @@
+# Prevenir acesso direto ao instalador após instalação
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Redirecionar para instalador se não estiver instalado
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} !^/install\.php
+    RewriteCond %{DOCUMENT_ROOT}/config/installed !-f
+    RewriteRule ^(.*)$ /install.php [L,R=302]
+</IfModule>
